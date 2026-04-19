@@ -1,0 +1,44 @@
+/* Slidev Controls nach oben rechts verschieben */
+.slidev-control-panel {
+  bottom: 20px !important;
+  right: 20px !important;
+}
+
+/* GOTO Dialog komplett ausblenden */
+html body #slidev-goto-dialog,
+#slidev-goto-dialog,
+[id="slidev-goto-dialog"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  left: -9999px !important;
+}
+
+/* Retro Scanline Effect & Gradient Background for ALL slides */
+#app, .slidev-layout {
+  background: linear-gradient(135deg, #050b1a 0%, #0f1b32 100%) !important; 
+}
+
+#app::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999; /* Legt sich wie echtes Glas ganz zart über alles */
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0.25;
+}

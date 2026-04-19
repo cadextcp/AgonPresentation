@@ -1,0 +1,26 @@
+{
+  "name": "agon-presentation",
+  "version": "1.0.0",
+  "scripts": {
+    "build:slides": "powershell -ExecutionPolicy Bypass -File build-slides.ps1",
+    "watch:slides": "powershell -ExecutionPolicy Bypass -File watch-slides.ps1",
+    "dev": "npm run build:slides && slidev --open",
+    "dev:en": "slidev slides-en.md --open",
+    "dev:de": "npm run build:slides && slidev slides.md --open",
+    "dev:watch": "start cmd /k \"npm run watch:slides\" && npm run dev:de",
+    "build": "npm run build:slides && slidev build",
+    "build:en": "slidev build slides-en.md",
+    "build:de": "npm run build:slides && slidev build slides.md",
+    "export": "npm run build:slides && slidev export",
+    "export:en": "slidev export slides-en.md",
+    "export:de": "npm run build:slides && slidev export slides.md",
+    "build:slides2": "bash build-slides-part2.sh",
+    "dev:part2": "npm run build:slides2 && slidev slides-part2.md --open",
+    "build:part2": "npm run build:slides2 && slidev build slides-part2.md --out dist-part2",
+    "export:part2": "npm run build:slides2 && slidev export slides-part2.md"
+  },
+  "dependencies": {
+    "@slidev/cli": "^0.50.0",
+    "@slidev/theme-default": "latest"
+  }
+}
